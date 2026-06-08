@@ -9,130 +9,142 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <style>
   :root{
-    --bg:#0A0A0B; --elev:#111113; --fg:#FAFAF7; --muted:#A8A89F; --dim:#6B6B64;
-    --line:#1F1F22; --accent:#C6F24E;
+    --bg:#0A0A0B; --elev:#111113; --elev2:#15151a; --fg:#FAFAF7; --muted:#A8A89F; --dim:#6B6B64;
+    --line:#1F1F22; --line2:#2C2C32; --accent:#C6F24E;
     --sans:'Geist',system-ui,sans-serif; --mono:'Geist Mono',ui-monospace,monospace;
+    --r:14px;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-weight:400;
     font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;letter-spacing:0}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 32px}
   @media(max-width:640px){.wrap{padding:0 20px}}
   .mono{font-family:var(--mono)}
   .accent{color:var(--accent)} .muted{color:var(--muted)} .dim{color:var(--dim)}
   a{color:inherit}
 
-  /* WORDMARK — only correct rendering: Openrok + accent k */
+  /* WORDMARK — Openrok + accent k */
   .wm{font-family:var(--sans);font-weight:500;letter-spacing:-.045em}
   .wm b{color:var(--accent);font-weight:500}
 
-  /* shared label / numbering */
-  .label{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.28em;
+  .label{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.26em;
     text-transform:uppercase;color:var(--dim)}
   .label b{color:var(--accent);font-weight:400}
 
+  /* card primitive — uses the brand bg-elev "raised cards on dark" token */
+  .card{background:var(--elev);border:1px solid var(--line);border-radius:var(--r)}
+
   /* NAV */
-  nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
-  .navin{max-width:1080px;margin:0 auto;padding:15px 32px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+  nav{position:sticky;top:0;z-index:50;background:rgba(10,10,11,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .navin{max-width:1100px;margin:0 auto;padding:15px 32px;display:flex;align-items:center;justify-content:space-between;gap:18px}
   .navin .wm{font-size:17px}
   .navin .ctx{font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
-  .navlinks{display:flex;gap:26px}
-  .navlinks a{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);text-decoration:none;transition:color .2s}
+  .navlinks{display:flex;gap:24px}
+  .navlinks a{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);text-decoration:none;transition:color .2s}
   .navlinks a:hover{color:var(--fg)}
   @media(max-width:760px){.navlinks{display:none}}
 
   /* HERO */
-  header{padding:84px 0 60px}
+  header{padding:88px 0 64px}
   .eyebrow{margin-bottom:30px}
   h1.display{font-weight:500;letter-spacing:-.038em;line-height:1.03;font-size:clamp(38px,7vw,68px)}
   h1.display .accent{color:var(--accent)}
-  header .lede{color:var(--muted);font-size:clamp(15px,1.8vw,18px);max-width:62ch;margin-top:26px;line-height:1.5}
+  header .lede{color:var(--muted);font-size:clamp(15px,1.8vw,18px);max-width:60ch;margin-top:26px;line-height:1.55}
 
-  /* STATS */
-  .stats{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:50px}
-  .stat{padding:24px 18px 26px;border-left:1px solid var(--line)}
-  .stat:first-child{border-left:0;padding-left:0}
-  .stat .n{font-weight:500;font-size:clamp(19px,2.3vw,25px);letter-spacing:-.02em}
-  .stat .l{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:10px;line-height:1.4}
-  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.stat{border-left:0;border-top:1px solid var(--line);padding-left:0}.stats{border-top:0}.stat:first-child{border-top:0}}
+  /* STATS — single elevated bar with internal hairlines */
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);margin-top:52px;overflow:hidden}
+  .stat{padding:26px 24px}
+  .stat{border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0}
+  .stat .n{font-weight:500;font-size:clamp(20px,2.4vw,26px);letter-spacing:-.02em}
+  .stat .l{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-top:11px;line-height:1.45}
+  @media(max-width:760px){
+    .stats{grid-template-columns:1fr 1fr}
+    .stat{border-left:1px solid var(--line);border-top:1px solid var(--line)}
+    .stat:nth-child(1),.stat:nth-child(2){border-top:0}
+    .stat:nth-child(odd){border-left:0}
+  }
 
   /* SECTION */
-  section{padding:66px 0}
-  .open{margin-bottom:34px}
+  section{padding:70px 0}
+  .open{margin-bottom:36px}
   .secno{font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
   .secno b{color:var(--accent);font-weight:400}
-  .sectitle{font-weight:500;letter-spacing:-.028em;line-height:1.06;font-size:clamp(25px,3.5vw,38px)}
-  .open .lede{color:var(--muted);max-width:64ch;margin-top:16px;font-size:16px;line-height:1.5}
+  .sectitle{font-weight:500;letter-spacing:-.028em;line-height:1.07;font-size:clamp(26px,3.6vw,40px)}
+  .open .lede{color:var(--muted);max-width:64ch;margin-top:16px;font-size:16px;line-height:1.55}
 
   /* FUNNEL */
-  .funnel{display:grid;grid-template-columns:repeat(5,1fr)}
-  .fcell{padding:22px 20px 24px;border-left:1px solid var(--line)}
-  .fcell:first-child{border-left:0;padding-left:0}
+  .funnel{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .fcell{padding:24px 22px}
   .fcell .fn{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--dim)}
-  .fcell h3{font-weight:500;font-size:17px;letter-spacing:-.01em;margin:10px 0 5px}
-  .fcell .c{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-  .fcell p{color:var(--muted);font-size:12.5px;margin-top:12px;line-height:1.45}
-  @media(max-width:760px){.funnel{grid-template-columns:1fr}.fcell{border-left:0;padding-left:0;border-top:1px solid var(--line)}.fcell:first-child{border-top:0}}
+  .fcell h3{font-weight:500;font-size:18px;letter-spacing:-.012em;margin:12px 0 6px}
+  .fcell .c{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
+  .fcell p{color:var(--muted);font-size:13px;margin-top:14px;line-height:1.5}
+  @media(max-width:760px){.funnel{grid-template-columns:1fr}}
 
-  /* LEAKS */
-  .two{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+  /* TWO-COL (leaks + engagements) */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   @media(max-width:760px){.two{grid-template-columns:1fr}}
-  .leak{border-top:1px solid var(--line);padding:24px 0 4px}
-  .leak h3{font-weight:500;font-size:18px;letter-spacing:-.012em;margin:12px 0 9px}
-  .leak p{color:var(--muted);font-size:13.5px;line-height:1.52}
-  .leak .by{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:14px 0 0}
-  .leak .by b{color:var(--fg);font-weight:400}
+
+  .leak{padding:26px}
+  .leak h3{font-weight:500;font-size:19px;letter-spacing:-.014em;margin:13px 0 10px;line-height:1.2}
+  .leak p{color:var(--muted);font-size:14px;line-height:1.55}
+  .leak .by{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+  .leak .by b{color:var(--accent);font-weight:400}
 
   /* FILTERS + CATALOG */
-  .filters{display:flex;flex-wrap:wrap;gap:24px;border-bottom:1px solid var(--line);margin-bottom:6px}
-  .tab{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);
-    background:none;border:0;border-bottom:2px solid transparent;padding:0 0 13px;margin-bottom:-1px;cursor:pointer;transition:color .2s,border-color .2s}
-  .tab:hover{color:var(--fg)}
-  .tab.active{color:var(--fg);border-bottom-color:var(--fg)}
-  .tab.start{color:var(--accent)}
-  .tab.start.active{border-bottom-color:var(--accent)}
-  .cat{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .tab{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    background:var(--elev);border:1px solid var(--line);border-radius:9px;padding:9px 15px;cursor:pointer;transition:all .18s}
+  .tab:hover{color:var(--fg);border-color:var(--line2)}
+  .tab.active{color:var(--fg);border-color:var(--fg)}
+  .tab.start{color:var(--accent);border-color:rgba(198,242,78,.35)}
+  .tab.start.active{border-color:var(--accent)}
+  .cat{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   @media(max-width:760px){.cat{grid-template-columns:1fr}}
-  .item{border-top:1px solid var(--line);padding:18px 0 20px}
+  .item{padding:22px;transition:border-color .18s,background .18s}
+  .item:hover{border-color:var(--line2);background:var(--elev2)}
+  .item.hero{border-left:2px solid var(--accent)}
   .item .it{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
-  .item .code{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--dim)}
+  .item .code{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--dim)}
   .item.hero .code{color:var(--accent)}
-  .item .lvl{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
-  .item h3{font-weight:500;font-size:15.5px;letter-spacing:-.008em;margin:9px 0 7px}
-  .item p{color:var(--muted);font-size:13px;line-height:1.5}
-  .item .imp{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:11px}
-  .item .start{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-top:9px}
+  .item .lvl{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
+  .item h3{font-weight:500;font-size:16.5px;letter-spacing:-.01em;margin:11px 0 8px;line-height:1.25}
+  .item p{color:var(--muted);font-size:13.5px;line-height:1.55}
+  .item .imp{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+  .item .start{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-top:11px}
   .item.dim{display:none}
-  .legend{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+  .legend{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:24px;text-align:left}
 
-  /* PULL-QUOTE */
-  .quote{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:58px 0}
-  .quote .q{font-weight:500;font-size:clamp(24px,3.8vw,42px);letter-spacing:-.032em;line-height:1.12;max-width:24ch}
+  /* PULL-QUOTE — kept as an open band for editorial rhythm */
+  .quote{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:60px 0}
+  .quote .q{font-weight:500;font-size:clamp(24px,3.8vw,42px);letter-spacing:-.032em;line-height:1.14;max-width:24ch}
   .quote .q .accent{color:var(--accent)}
-  .quote .qs{color:var(--muted);margin-top:22px;max-width:62ch;font-size:15px;line-height:1.5}
+  .quote .qs{color:var(--muted);margin-top:22px;max-width:62ch;font-size:15px;line-height:1.55}
 
   /* ENGAGEMENTS */
-  .eng .engc{border-top:1px solid var(--line);padding:26px 0 6px}
-  .eng h3{font-weight:500;font-size:21px;letter-spacing:-.02em;margin:14px 0 11px}
-  .eng p{color:var(--muted);font-size:14px;line-height:1.55}
-  .eng .codes{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--accent);margin-top:16px}
-  .eng .why{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:11px}
+  .engc{padding:30px}
+  .engc.lead-eng{border-left:2px solid var(--accent)}
+  .engc h3{font-weight:500;font-size:22px;letter-spacing:-.02em;margin:15px 0 12px;line-height:1.18}
+  .engc p{color:var(--muted);font-size:14.5px;line-height:1.6}
+  .engc .codes{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--accent);margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+  .engc .why{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:11px}
 
   /* PREMISES */
-  .prem{display:grid;grid-template-columns:repeat(4,1fr);column-gap:34px}
-  @media(max-width:760px){.prem{grid-template-columns:1fr 1fr;row-gap:8px}}
+  .prem{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:760px){.prem{grid-template-columns:1fr 1fr}}
   @media(max-width:460px){.prem{grid-template-columns:1fr}}
-  .p{border-top:1px solid var(--line);padding:22px 0 6px}
-  .p h3{font-weight:500;font-size:15.5px;letter-spacing:-.01em;margin:12px 0 8px}
-  .p p{color:var(--muted);font-size:12.5px;line-height:1.5}
+  .p{padding:24px}
+  .p h3{font-weight:500;font-size:16px;letter-spacing:-.01em;margin:13px 0 9px}
+  .p p{color:var(--muted);font-size:13px;line-height:1.55}
 
   /* FOOTER */
-  footer{border-top:1px solid var(--line);margin-top:44px;padding:56px 0 84px}
-  footer .fnote{color:var(--muted);max-width:70ch;font-size:13.5px;line-height:1.55}
-  footer .frow{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin-top:34px}
+  footer{border-top:1px solid var(--line);margin-top:48px;padding:58px 0 88px}
+  footer .fnote{color:var(--muted);max-width:70ch;font-size:13.5px;line-height:1.6}
+  footer .frow{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin-top:36px}
   footer .wm{font-size:18px}
-  footer .meta{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+  footer .meta{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
   @media(max-width:560px){footer .frow{flex-direction:column;gap:14px}}
 
   .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
@@ -158,7 +170,7 @@
   <div class="label eyebrow reveal">PROJECT 04 &nbsp;/&nbsp; UK MARKET &nbsp;/&nbsp; AI TRANSFORMATION</div>
   <h1 class="display reveal">A trusted dealership.<br/>A database asleep.<br/><span class="accent">We wake it up.</span></h1>
   <p class="lede reveal">Sarah Cox Cars has a strong reputation and a showroom it just doubled. The growth is already inside the business — in the database, the leads that go unanswered, the customers who never hear back. This map shows where AI puts it to work.</p>
-  <div class="stats reveal">
+  <div class="stats card reveal">
     <div class="stat"><div class="n">100+</div><div class="l">cars in stock</div></div>
     <div class="stat"><div class="n">£2k–100k</div><div class="l">price range</div></div>
     <div class="stat"><div class="n">4.5 / 5</div><div class="l">across 370+ reviews</div></div>
@@ -175,11 +187,11 @@
     <p class="lede">It runs from the vehicle to finance, add-ons, part-exchange and the next sale. Every opportunity here sits in one of five stages.</p>
   </div>
   <div class="funnel reveal">
-    <div class="fcell"><div class="fn">01</div><h3>Attract</h3><div class="c">8 automations</div><p>More leads, at lower cost. Listings, content, aged stock, database reactivation.</p></div>
-    <div class="fcell"><div class="fn">02</div><h3>Convert</h3><div class="c">7 automations</div><p>The largest leak. Answer every lead, qualify it, book the test drive.</p></div>
-    <div class="fcell"><div class="fn">03</div><h3>Maximize</h3><div class="c">5 automations</div><p>More from each deal. Finance, add-ons, part-exchange capture.</p></div>
-    <div class="fcell"><div class="fn">04</div><h3>Retain</h3><div class="c">6 automations</div><p>The repeat sale and the reputation. The cheapest revenue, today untouched.</p></div>
-    <div class="fcell"><div class="fn">05</div><h3>Operate</h3><div class="c">6 automations</div><p>Less admin, sharper decisions. Dashboards, pricing, CRM hygiene.</p></div>
+    <div class="fcell card"><div class="fn">01</div><h3>Attract</h3><div class="c">8 automations</div><p>More leads, at lower cost. Listings, content, aged stock, database reactivation.</p></div>
+    <div class="fcell card"><div class="fn">02</div><h3>Convert</h3><div class="c">7 automations</div><p>The largest leak. Answer every lead, qualify it, book the test drive.</p></div>
+    <div class="fcell card"><div class="fn">03</div><h3>Maximize</h3><div class="c">5 automations</div><p>More from each deal. Finance, add-ons, part-exchange capture.</p></div>
+    <div class="fcell card"><div class="fn">04</div><h3>Retain</h3><div class="c">6 automations</div><p>The repeat sale and the reputation. The cheapest revenue, today untouched.</p></div>
+    <div class="fcell card"><div class="fn">05</div><h3>Operate</h3><div class="c">6 automations</div><p>Less admin, sharper decisions. Dashboards, pricing, CRM hygiene.</p></div>
   </div>
 </section>
 
@@ -191,10 +203,10 @@
     <p class="lede">Not assumptions. Each one comes from the public record — Trustpilot, Birdeye, Car Dealer Reviews, Auto Trader. Each is what an agent is built to close.</p>
   </div>
   <div class="two">
-    <div class="leak reveal"><div class="label">LEAK 01 &nbsp;/&nbsp; FOLLOW-UP</div><h3>Only twelve percent of reviews get a reply.</h3><p>Birdeye is already paid for, but the conversation stops after the sale. Goodwill, repeat business and local-search rank leave with it.</p><div class="by">Addressed by &nbsp;·&nbsp; <b>R06</b> &nbsp;·&nbsp; <b>R04</b></div></div>
-    <div class="leak reveal"><div class="label">LEAK 02 &nbsp;/&nbsp; COVERAGE</div><h3>Live chat runs only in opening hours.</h3><p>Leads arrive on the website, Auto Trader and Motors through evenings and weekends. A team of ten cannot be everywhere. Out-of-hours enquiries cool.</p><div class="by">Addressed by &nbsp;·&nbsp; <b>C01</b> &nbsp;·&nbsp; <b>C06</b></div></div>
-    <div class="leak reveal"><div class="label">LEAK 03 &nbsp;/&nbsp; DATABASE</div><h3>Twenty years of buyers, unworked.</h3><p>Two decades of customers and old enquiries sit idle. Delivery is already nationwide, so distance is not the limit. This is the cheapest revenue in the business.</p><div class="by">Addressed by &nbsp;·&nbsp; <b>A05</b> &nbsp;·&nbsp; <b>R02</b></div></div>
-    <div class="leak reveal"><div class="label">LEAK 04 &nbsp;/&nbsp; AFTER-SALES</div><h3>Warranty disputes reach the reviews.</h3><p>A handful of warranty-claim disagreements surface publicly — the inconsistency that wears down an otherwise strong reputation.</p><div class="by">Addressed by &nbsp;·&nbsp; <b>R04</b> &nbsp;·&nbsp; <b>O04</b></div></div>
+    <div class="leak card reveal"><div class="label">LEAK 01 &nbsp;/&nbsp; FOLLOW-UP</div><h3>Only twelve percent of reviews get a reply.</h3><p>Birdeye is already paid for, but the conversation stops after the sale. Goodwill, repeat business and local-search rank leave with it.</p><div class="by">Addressed by &nbsp;·&nbsp; <b>R06</b> &nbsp;·&nbsp; <b>R04</b></div></div>
+    <div class="leak card reveal"><div class="label">LEAK 02 &nbsp;/&nbsp; COVERAGE</div><h3>Live chat runs only in opening hours.</h3><p>Leads arrive on the website, Auto Trader and Motors through evenings and weekends. A team of ten cannot be everywhere. Out-of-hours enquiries cool.</p><div class="by">Addressed by &nbsp;·&nbsp; <b>C01</b> &nbsp;·&nbsp; <b>C06</b></div></div>
+    <div class="leak card reveal"><div class="label">LEAK 03 &nbsp;/&nbsp; DATABASE</div><h3>Twenty years of buyers, unworked.</h3><p>Two decades of customers and old enquiries sit idle. Delivery is already nationwide, so distance is not the limit. This is the cheapest revenue in the business.</p><div class="by">Addressed by &nbsp;·&nbsp; <b>A05</b> &nbsp;·&nbsp; <b>R02</b></div></div>
+    <div class="leak card reveal"><div class="label">LEAK 04 &nbsp;/&nbsp; AFTER-SALES</div><h3>Warranty disputes reach the reviews.</h3><p>A handful of warranty-claim disagreements surface publicly — the inconsistency that wears down an otherwise strong reputation.</p><div class="by">Addressed by &nbsp;·&nbsp; <b>R04</b> &nbsp;·&nbsp; <b>O04</b></div></div>
   </div>
 </section>
 
@@ -212,7 +224,7 @@
     <button class="tab" data-f="maximize">Maximize</button>
     <button class="tab" data-f="retain">Retain</button>
     <button class="tab" data-f="operate">Operate</button>
-    <button class="tab start" data-f="hero">★ Where we start</button>
+    <button class="tab start" data-f="hero">Where we start</button>
   </div>
   <div class="cat" id="grid"></div>
   <div class="legend reveal">Value moved &nbsp;·&nbsp; Leads &nbsp;·&nbsp; Conversion &nbsp;·&nbsp; Per deal &nbsp;·&nbsp; Retention &nbsp;·&nbsp; Efficiency</div>
@@ -233,15 +245,15 @@
     <h2 class="sectitle">Two ways in.</h2>
     <p class="lede">A low-risk opener that monetises what you already own, and a higher-visibility growth play. Both ship in weeks.</p>
   </div>
-  <div class="two eng">
-    <div class="engc reveal">
+  <div class="two">
+    <div class="engc card lead-eng reveal">
       <div class="label">ENGAGEMENT <b>01</b> &nbsp;/&nbsp; DATABASE & REPUTATION</div>
       <h3>Wake up the database. Fix the follow-up.</h3>
       <p>Mine twenty years of buyers. Trigger an upgrade offer at the right moment. Make Birdeye work. Revenue from people who already trust you, and a reputation that compounds.</p>
       <div class="codes">A05 &nbsp;·&nbsp; R02 &nbsp;·&nbsp; R06</div>
       <div class="why">Lowest risk. Fastest return. Closes leaks 01 and 03.</div>
     </div>
-    <div class="engc reveal">
+    <div class="engc card reveal">
       <div class="label">ENGAGEMENT <b>02</b> &nbsp;/&nbsp; NEVER LOSE A LEAD</div>
       <h3>Answer every lead, day and night.</h3>
       <p>Instant, on-brand replies across the website, Auto Trader, Motors, WhatsApp and phone. Questions answered, leads qualified, test drives booked while the showroom sleeps.</p>
@@ -258,10 +270,10 @@
     <h2 class="sectitle">Reliable, owned by you, shipped in steps.</h2>
   </div>
   <div class="prem reveal">
-    <div class="p"><div class="label">PREMISE <b>01</b></div><h3>Reliability over elegance.</h3><p>A predictable agent beats a clever one. Every action is logged.</p></div>
-    <div class="p"><div class="label">PREMISE <b>02</b></div><h3>Human in the loop.</h3><p>The agent proposes, your team approves. Autonomy is added on purpose, over time.</p></div>
-    <div class="p"><div class="label">PREMISE <b>03</b></div><h3>Your data stays yours.</h3><p>No shadow stores. Everything lives in your systems. FCA and GDPR aware.</p></div>
-    <div class="p"><div class="label">PREMISE <b>04</b></div><h3>Small steps, frequent delivery.</h3><p>Each milestone is a working piece. Quick wins first.</p></div>
+    <div class="p card"><div class="label">PREMISE <b>01</b></div><h3>Reliability over elegance.</h3><p>A predictable agent beats a clever one. Every action is logged.</p></div>
+    <div class="p card"><div class="label">PREMISE <b>02</b></div><h3>Human in the loop.</h3><p>The agent proposes, your team approves. Autonomy is added on purpose, over time.</p></div>
+    <div class="p card"><div class="label">PREMISE <b>03</b></div><h3>Your data stays yours.</h3><p>No shadow stores. Everything lives in your systems. FCA and GDPR aware.</p></div>
+    <div class="p card"><div class="label">PREMISE <b>04</b></div><h3>Small steps, frequent delivery.</h3><p>Each milestone is a working piece. Quick wins first.</p></div>
   </div>
 </section>
 
@@ -314,7 +326,7 @@ const DATA=[
 ];
 const grid=document.getElementById('grid');
 grid.innerHTML=DATA.map(x=>`
-  <div class="item${x.h?' hero':''}" data-s="${x.s}">
+  <div class="item card${x.h?' hero':''}" data-s="${x.s}">
     <div class="it"><span class="code">${x.c}</span><span class="lvl">${x.l}</span></div>
     <h3>${x.t}</h3>
     <p>${x.d}</p>
@@ -331,7 +343,7 @@ tabs.forEach(tb=>tb.addEventListener('click',()=>{
   });
 }));
 if('IntersectionObserver' in window){
-  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 }else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));}
 </script>
