@@ -1,360 +1,339 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>OpenRokk × Sarah Cox Cars — AI Transformation</title>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Openrokk · Sarah Cox Cars — AI transformation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <style>
   :root{
-    --bg:#070a12; --bg2:#0c111d; --panel:#111827; --panel2:#0f1622;
-    --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
-    --txt:#eaf0fa; --mut:#8e9bb3; --mut2:#5e6b82;
-    --cyan:#16d6ff; --violet:#8b6cff; --amber:#ffb347; --green:#43e6a0; --pink:#ff6ea8;
-    --attract:#16d6ff; --convert:#8b6cff; --maximize:#ffb347; --retain:#43e6a0; --operate:#ff6ea8;
-    --hero:#ffd54a;
-    --serif:'Space Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;
-    --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --bg:#0A0A0B; --elev:#111113; --fg:#FAFAF7; --muted:#A8A89F; --dim:#6B6B64;
+    --line:#1F1F22; --accent:#C6F24E;
+    --sans:'Geist',system-ui,sans-serif; --mono:'Geist Mono',ui-monospace,monospace;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
+  *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{
-    font-family:var(--sans); background:var(--bg); color:var(--txt);
-    line-height:1.55; overflow-x:hidden; -webkit-font-smoothing:antialiased;
-  }
-  .bg-orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.32}
-  .orb1{width:540px;height:540px;background:var(--cyan);top:-160px;left:-120px;animation:float1 18s ease-in-out infinite}
-  .orb2{width:480px;height:480px;background:var(--violet);top:20%;right:-160px;animation:float2 22s ease-in-out infinite}
-  .orb3{width:420px;height:420px;background:var(--retain);bottom:-160px;left:30%;opacity:.18;animation:float1 26s ease-in-out infinite}
-  @keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,50px)}}
-  @keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(-50px,40px)}}
-  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+  body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-weight:400;
+    font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;letter-spacing:0}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+  @media(max-width:640px){.wrap{padding:0 20px}}
+  .mono{font-family:var(--mono)}
+  .accent{color:var(--accent)} .muted{color:var(--muted)} .dim{color:var(--dim)}
+  a{color:inherit}
+
+  /* WORDMARK — only correct rendering: Openrok + accent k */
+  .wm{font-family:var(--sans);font-weight:500;letter-spacing:-.045em}
+  .wm b{color:var(--accent);font-weight:500}
+
+  /* shared label / numbering */
+  .label{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--dim)}
+  .label b{color:var(--accent);font-weight:400}
 
   /* NAV */
-  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,10,18,.72);border-bottom:1px solid var(--line)}
-  .nav-in{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .brand{display:flex;align-items:center;gap:11px;font-family:var(--serif);font-weight:700;letter-spacing:-.02em;font-size:18px}
-  .logo-dot{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;font-weight:700;color:#05080f;font-size:15px;box-shadow:0 0 22px rgba(22,214,255,.45)}
-  .brand small{color:var(--mut);font-weight:400;font-size:12px;font-family:var(--sans)}
-  .nav-links{display:flex;gap:22px;font-size:13.5px;color:var(--mut)}
-  .nav-links a{color:var(--mut);text-decoration:none;transition:color .2s}
-  .nav-links a:hover{color:var(--txt)}
-  @media(max-width:780px){.nav-links{display:none}}
+  nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+  .navin{max-width:1080px;margin:0 auto;padding:15px 32px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+  .navin .wm{font-size:17px}
+  .navin .ctx{font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+  .navlinks{display:flex;gap:26px}
+  .navlinks a{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);text-decoration:none;transition:color .2s}
+  .navlinks a:hover{color:var(--fg)}
+  @media(max-width:760px){.navlinks{display:none}}
 
   /* HERO */
-  header{padding:90px 0 60px;text-align:center}
-  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);border:1px solid var(--line2);border-radius:100px;padding:7px 16px;margin-bottom:26px;background:rgba(22,214,255,.06)}
-  .eyebrow .pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(67,230,160,.6);animation:pulse 2s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(67,230,160,.55)}70%{box-shadow:0 0 0 9px rgba(67,230,160,0)}100%{box-shadow:0 0 0 0 rgba(67,230,160,0)}}
-  h1{font-family:var(--serif);font-weight:700;font-size:clamp(38px,6.4vw,72px);line-height:1.02;letter-spacing:-.03em;margin-bottom:22px}
-  h1 .grad{background:linear-gradient(110deg,var(--cyan),var(--violet) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .sub{max-width:680px;margin:0 auto 14px;color:var(--mut);font-size:clamp(15px,2vw,18.5px)}
-  .sub strong{color:var(--txt);font-weight:600}
+  header{padding:84px 0 60px}
+  .eyebrow{margin-bottom:30px}
+  h1.display{font-weight:500;letter-spacing:-.038em;line-height:1.03;font-size:clamp(38px,7vw,68px)}
+  h1.display .accent{color:var(--accent)}
+  header .lede{color:var(--muted);font-size:clamp(15px,1.8vw,18px);max-width:62ch;margin-top:26px;line-height:1.5}
 
   /* STATS */
-  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:46px 0 8px}
-  .stat{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:20px 14px;text-align:center}
-  .stat .n{font-family:var(--serif);font-size:clamp(22px,3vw,30px);font-weight:700;letter-spacing:-.02em}
-  .stat .l{font-size:11.5px;color:var(--mut);margin-top:5px;letter-spacing:.02em}
-  .stat.warn{border-color:rgba(255,179,71,.4);background:linear-gradient(180deg,rgba(255,179,71,.1),var(--panel2))}
-  .stat.warn .n{color:var(--amber)}
-  @media(max-width:780px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:50px}
+  .stat{padding:24px 18px 26px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0;padding-left:0}
+  .stat .n{font-weight:500;font-size:clamp(19px,2.3vw,25px);letter-spacing:-.02em}
+  .stat .l{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:10px;line-height:1.4}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.stat{border-left:0;border-top:1px solid var(--line);padding-left:0}.stats{border-top:0}.stat:first-child{border-top:0}}
 
   /* SECTION */
-  section{padding:58px 0}
-  .sec-head{margin-bottom:34px}
-  .kicker{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut2);font-weight:600;margin-bottom:12px}
-  h2{font-family:var(--serif);font-weight:700;font-size:clamp(26px,3.6vw,40px);letter-spacing:-.025em;line-height:1.08}
-  h2 .accent{color:var(--cyan)}
-  .lead{color:var(--mut);max-width:720px;margin-top:14px;font-size:16px}
+  section{padding:66px 0}
+  .open{margin-bottom:34px}
+  .secno{font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
+  .secno b{color:var(--accent);font-weight:400}
+  .sectitle{font-weight:500;letter-spacing:-.028em;line-height:1.06;font-size:clamp(25px,3.5vw,38px)}
+  .open .lede{color:var(--muted);max-width:64ch;margin-top:16px;font-size:16px;line-height:1.5}
 
   /* FUNNEL */
-  .funnel{display:flex;gap:10px;flex-wrap:wrap}
-  .fstage{flex:1;min-width:170px;position:relative;border:1px solid var(--line);border-radius:16px;padding:20px 18px;background:var(--panel2);overflow:hidden;transition:transform .25s,border-color .25s}
-  .fstage:hover{transform:translateY(-4px);border-color:var(--line2)}
-  .fstage::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
-  .fstage .fnum{font-family:var(--serif);font-size:13px;color:var(--c);font-weight:600}
-  .fstage .ftitle{font-family:var(--serif);font-weight:700;font-size:18px;margin:6px 0 4px}
-  .fstage .fcount{font-size:12px;color:var(--mut)}
-  .fstage .fdesc{font-size:13px;color:var(--mut);margin-top:10px;line-height:1.45}
+  .funnel{display:grid;grid-template-columns:repeat(5,1fr)}
+  .fcell{padding:22px 20px 24px;border-left:1px solid var(--line)}
+  .fcell:first-child{border-left:0;padding-left:0}
+  .fcell .fn{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--dim)}
+  .fcell h3{font-weight:500;font-size:17px;letter-spacing:-.01em;margin:10px 0 5px}
+  .fcell .c{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+  .fcell p{color:var(--muted);font-size:12.5px;margin-top:12px;line-height:1.45}
+  @media(max-width:760px){.funnel{grid-template-columns:1fr}.fcell{border-left:0;padding-left:0;border-top:1px solid var(--line)}.fcell:first-child{border-top:0}}
 
-  /* LEAK / DIAGNOSTIC */
-  .leak-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-  @media(max-width:780px){.leak-grid{grid-template-columns:1fr}}
-  .leak{position:relative;border:1px solid rgba(255,179,71,.28);background:linear-gradient(180deg,rgba(255,179,71,.07),var(--panel2));border-radius:16px;padding:24px}
-  .leak .tag{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);font-weight:600;margin-bottom:10px}
-  .leak h3{font-family:var(--serif);font-size:18px;font-weight:600;margin-bottom:8px}
-  .leak p{font-size:14px;color:var(--mut)}
-  .leak .fix{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line2);font-size:13.5px;color:var(--green)}
-  .leak .fix b{color:var(--txt);font-weight:600}
+  /* LEAKS */
+  .two{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+  @media(max-width:760px){.two{grid-template-columns:1fr}}
+  .leak{border-top:1px solid var(--line);padding:24px 0 4px}
+  .leak h3{font-weight:500;font-size:18px;letter-spacing:-.012em;margin:12px 0 9px}
+  .leak p{color:var(--muted);font-size:13.5px;line-height:1.52}
+  .leak .by{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:14px 0 0}
+  .leak .by b{color:var(--fg);font-weight:400}
 
-  /* FILTERS */
-  .filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px;align-items:center}
-  .chip{cursor:pointer;border:1px solid var(--line2);background:transparent;color:var(--mut);font-family:var(--sans);font-size:13px;font-weight:500;padding:8px 15px;border-radius:100px;transition:all .2s;display:flex;align-items:center;gap:8px}
-  .chip:hover{color:var(--txt);border-color:#fff}
-  .chip .dot{width:8px;height:8px;border-radius:50%;background:var(--c,#fff)}
-  .chip.active{background:#fff;color:#05080f;border-color:#fff}
-  .chip.active .dot{background:var(--c,#05080f)}
-  .chip.hero-chip{border-color:var(--hero);color:var(--hero)}
-  .chip.hero-chip.active{background:var(--hero);color:#1a1300}
+  /* FILTERS + CATALOG */
+  .filters{display:flex;flex-wrap:wrap;gap:24px;border-bottom:1px solid var(--line);margin-bottom:6px}
+  .tab{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);
+    background:none;border:0;border-bottom:2px solid transparent;padding:0 0 13px;margin-bottom:-1px;cursor:pointer;transition:color .2s,border-color .2s}
+  .tab:hover{color:var(--fg)}
+  .tab.active{color:var(--fg);border-bottom-color:var(--fg)}
+  .tab.start{color:var(--accent)}
+  .tab.start.active{border-bottom-color:var(--accent)}
+  .cat{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+  @media(max-width:760px){.cat{grid-template-columns:1fr}}
+  .item{border-top:1px solid var(--line);padding:18px 0 20px}
+  .item .it{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+  .item .code{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--dim)}
+  .item.hero .code{color:var(--accent)}
+  .item .lvl{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+  .item h3{font-weight:500;font-size:15.5px;letter-spacing:-.008em;margin:9px 0 7px}
+  .item p{color:var(--muted);font-size:13px;line-height:1.5}
+  .item .imp{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:11px}
+  .item .start{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-top:9px}
+  .item.dim{display:none}
+  .legend{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
 
-  /* CARDS */
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-  @media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:620px){.grid{grid-template-columns:1fr}}
-  .card{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--panel2));border-radius:15px;padding:18px 17px;transition:transform .22s,border-color .22s,box-shadow .22s;overflow:hidden}
-  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
-  .card:hover{transform:translateY(-5px);border-color:var(--line2);box-shadow:0 14px 40px rgba(0,0,0,.45)}
-  .card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
-  .code{font-family:var(--serif);font-size:12px;font-weight:600;color:var(--c);letter-spacing:.04em}
-  .lvl{font-size:10.5px;color:var(--mut);border:1px solid var(--line2);border-radius:6px;padding:2px 7px;font-weight:500}
-  .card h4{font-family:var(--serif);font-size:16.5px;font-weight:600;line-height:1.22;margin-bottom:8px}
-  .card p{font-size:13.2px;color:var(--mut);line-height:1.5}
-  .impacts{display:flex;gap:6px;flex-wrap:wrap;margin-top:13px}
-  .imp{font-size:11px;color:var(--mut);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:7px;padding:3px 8px;display:flex;align-items:center;gap:5px}
-  .card.hero{border-color:rgba(255,213,74,.5);box-shadow:0 0 0 1px rgba(255,213,74,.25),0 14px 44px rgba(255,213,74,.1)}
-  .card.hero::after{content:attr(data-hero);position:absolute;top:12px;right:-30px;transform:rotate(45deg);background:var(--hero);color:#1a1300;font-size:9.5px;font-weight:700;letter-spacing:.08em;padding:3px 34px;text-transform:uppercase}
-  .card.dim{display:none}
+  /* PULL-QUOTE */
+  .quote{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:58px 0}
+  .quote .q{font-weight:500;font-size:clamp(24px,3.8vw,42px);letter-spacing:-.032em;line-height:1.12;max-width:24ch}
+  .quote .q .accent{color:var(--accent)}
+  .quote .qs{color:var(--muted);margin-top:22px;max-width:62ch;font-size:15px;line-height:1.5}
 
-  /* HERO RECS */
-  .heroes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  @media(max-width:820px){.heroes{grid-template-columns:1fr}}
-  .hbox{position:relative;border:1px solid var(--line2);border-radius:20px;padding:30px;overflow:hidden;background:var(--panel2)}
-  .hbox.a{background:linear-gradient(155deg,rgba(67,230,160,.12),var(--panel2) 60%);border-color:rgba(67,230,160,.35)}
-  .hbox.b{background:linear-gradient(155deg,rgba(139,108,255,.14),var(--panel2) 60%);border-color:rgba(139,108,255,.35)}
-  .hbox .htag{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-bottom:12px}
-  .hbox.a .htag{color:var(--green)} .hbox.b .htag{color:var(--violet)}
-  .hbox h3{font-family:var(--serif);font-size:23px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
-  .hbox p{font-size:14.5px;color:var(--mut);margin-bottom:16px}
-  .hbox .codes{display:flex;gap:8px;flex-wrap:wrap}
-  .hbox .codes span{font-family:var(--serif);font-size:12px;font-weight:600;border:1px solid var(--line2);border-radius:8px;padding:5px 10px;color:var(--txt)}
-  .hbox .why{margin-top:16px;font-size:13px;color:var(--mut)}
+  /* ENGAGEMENTS */
+  .eng .engc{border-top:1px solid var(--line);padding:26px 0 6px}
+  .eng h3{font-weight:500;font-size:21px;letter-spacing:-.02em;margin:14px 0 11px}
+  .eng p{color:var(--muted);font-size:14px;line-height:1.55}
+  .eng .codes{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--accent);margin-top:16px}
+  .eng .why{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:11px}
 
-  /* BRAND CALLOUT */
-  .brandbox{border:1px solid var(--line2);border-radius:20px;padding:34px;text-align:center;background:linear-gradient(180deg,rgba(22,214,255,.06),var(--panel2));position:relative;overflow:hidden}
-  .brandbox .q{font-family:var(--serif);font-size:clamp(20px,3vw,30px);font-weight:600;letter-spacing:-.02em;line-height:1.3;max-width:840px;margin:0 auto}
-  .brandbox .q .grad{background:linear-gradient(110deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .brandbox .qsub{color:var(--mut);margin-top:16px;font-size:14.5px}
+  /* PREMISES */
+  .prem{display:grid;grid-template-columns:repeat(4,1fr);column-gap:34px}
+  @media(max-width:760px){.prem{grid-template-columns:1fr 1fr;row-gap:8px}}
+  @media(max-width:460px){.prem{grid-template-columns:1fr}}
+  .p{border-top:1px solid var(--line);padding:22px 0 6px}
+  .p h3{font-weight:500;font-size:15.5px;letter-spacing:-.01em;margin:12px 0 8px}
+  .p p{color:var(--muted);font-size:12.5px;line-height:1.5}
 
-  /* DELIVERY */
-  .deliv{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  @media(max-width:820px){.deliv{grid-template-columns:repeat(2,1fr)}}
-  .dcard{border:1px solid var(--line);border-radius:15px;padding:22px 18px;background:var(--panel2)}
-  .dcard .di{font-size:22px;margin-bottom:10px}
-  .dcard h4{font-family:var(--serif);font-size:16px;font-weight:600;margin-bottom:6px}
-  .dcard p{font-size:13px;color:var(--mut)}
+  /* FOOTER */
+  footer{border-top:1px solid var(--line);margin-top:44px;padding:56px 0 84px}
+  footer .fnote{color:var(--muted);max-width:70ch;font-size:13.5px;line-height:1.55}
+  footer .frow{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin-top:34px}
+  footer .wm{font-size:18px}
+  footer .meta{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+  @media(max-width:560px){footer .frow{flex-direction:column;gap:14px}}
 
-  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;font-size:12.5px;color:var(--mut)}
-  .legend span{display:flex;align-items:center;gap:6px}
-
-  footer{padding:48px 0 70px;text-align:center;color:var(--mut2);font-size:13px;border-top:1px solid var(--line);margin-top:30px}
-  footer .fnote{max-width:680px;margin:0 auto 14px;color:var(--mut)}
-
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
-<div class="bg-orbs"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
 
 <nav>
-  <div class="nav-in">
-    <div class="brand"><span class="logo-dot">O</span> openrokk <small>× Sarah Cox Cars</small></div>
-    <div class="nav-links">
-      <a href="#funnel">The Funnel</a>
-      <a href="#leaks">Where It Leaks</a>
-      <a href="#map">Opportunity Map</a>
-      <a href="#heroes">Where We Start</a>
+  <div class="navin">
+    <span class="wm">Openrok<b>k</b></span>
+    <span class="ctx">Sarah Cox Cars</span>
+    <div class="navlinks">
+      <a href="#funnel">01 / Funnel</a>
+      <a href="#leaks">02 / Leaks</a>
+      <a href="#map">03 / Map</a>
+      <a href="#start">04 / Start</a>
     </div>
   </div>
 </nav>
 
 <header class="wrap">
-  <div class="eyebrow reveal"><span class="pulse"></span> Project 4 · UK Market · AI Transformation Map</div>
-  <h1 class="reveal">Turn 20 years of cars sold<br>into your <span class="grad">next 20 years of sales.</span></h1>
-  <p class="sub reveal">A family dealership with a great reputation and a doubled showroom — quietly leaving money on the table. <strong>32 ways AI puts it back</strong>, mapped to how Sarah Cox Cars actually makes money.</p>
+  <div class="label eyebrow reveal">PROJECT 04 &nbsp;/&nbsp; UK MARKET &nbsp;/&nbsp; AI TRANSFORMATION</div>
+  <h1 class="display reveal">A trusted dealership.<br/>A database asleep.<br/><span class="accent">We wake it up.</span></h1>
+  <p class="lede reveal">Sarah Cox Cars has a strong reputation and a showroom it just doubled. The growth is already inside the business — in the database, the leads that go unanswered, the customers who never hear back. This map shows where AI puts it to work.</p>
   <div class="stats reveal">
     <div class="stat"><div class="n">100+</div><div class="l">cars in stock</div></div>
     <div class="stat"><div class="n">£2k–100k</div><div class="l">price range</div></div>
-    <div class="stat"><div class="n">4.5★</div><div class="l">370+ reviews</div></div>
+    <div class="stat"><div class="n">4.5 / 5</div><div class="l">across 370+ reviews</div></div>
     <div class="stat"><div class="n">2007</div><div class="l">family-run since</div></div>
-    <div class="stat warn"><div class="n">12%</div><div class="l">reviews get a reply</div></div>
+    <div class="stat"><div class="n">12%</div><div class="l">of reviews get a reply</div></div>
   </div>
-  <p class="sub reveal" style="margin-top:22px;font-size:14px;color:var(--mut2)">Independent used-car dealer · Newark, Notts · finance · part-ex · warranty · nationwide delivery · <em>no servicing</em></p>
 </header>
 
-<!-- FUNNEL -->
+<!-- 01 FUNNEL -->
 <section id="funnel" class="wrap">
-  <div class="sec-head reveal">
-    <div class="kicker">The lens</div>
-    <h2>Margin isn't just the car. It's the <span class="accent">whole funnel.</span></h2>
-    <p class="lead">Money flows: vehicle margin → finance commission → add-ons → part-exchange → the repeat sale. Every opportunity below sits in one of five stages.</p>
+  <div class="open reveal">
+    <div class="secno"><b>01</b> &nbsp;/&nbsp; THE FUNNEL</div>
+    <h2 class="sectitle">Margin is more than the car.</h2>
+    <p class="lede">It runs from the vehicle to finance, add-ons, part-exchange and the next sale. Every opportunity here sits in one of five stages.</p>
   </div>
-  <div class="funnel">
-    <div class="fstage reveal" style="--c:var(--attract)"><div class="fnum">01</div><div class="ftitle">Attract</div><div class="fcount">8 automations</div><div class="fdesc">More leads, cheaper — listings, content, aged-stock & database reactivation.</div></div>
-    <div class="fstage reveal" style="--c:var(--convert)"><div class="fnum">02</div><div class="ftitle">Convert</div><div class="fcount">7 automations</div><div class="fdesc">The biggest leak — answer every lead 24/7, qualify, book the test drive.</div></div>
-    <div class="fstage reveal" style="--c:var(--maximize)"><div class="fnum">03</div><div class="ftitle">Maximize</div><div class="fcount">5 automations</div><div class="fdesc">More money per deal — finance, add-ons, part-exchange capture.</div></div>
-    <div class="fstage reveal" style="--c:var(--retain)"><div class="fnum">04</div><div class="ftitle">Retain</div><div class="fcount">6 automations</div><div class="fdesc">The repeat sale & reputation — your cheapest revenue, today untouched.</div></div>
-    <div class="fstage reveal" style="--c:var(--operate)"><div class="fnum">05</div><div class="ftitle">Operate</div><div class="fcount">6 automations</div><div class="fdesc">Less admin, sharper decisions — dashboards, pricing, CRM hygiene.</div></div>
+  <div class="funnel reveal">
+    <div class="fcell"><div class="fn">01</div><h3>Attract</h3><div class="c">8 automations</div><p>More leads, at lower cost. Listings, content, aged stock, database reactivation.</p></div>
+    <div class="fcell"><div class="fn">02</div><h3>Convert</h3><div class="c">7 automations</div><p>The largest leak. Answer every lead, qualify it, book the test drive.</p></div>
+    <div class="fcell"><div class="fn">03</div><h3>Maximize</h3><div class="c">5 automations</div><p>More from each deal. Finance, add-ons, part-exchange capture.</p></div>
+    <div class="fcell"><div class="fn">04</div><h3>Retain</h3><div class="c">6 automations</div><p>The repeat sale and the reputation. The cheapest revenue, today untouched.</p></div>
+    <div class="fcell"><div class="fn">05</div><h3>Operate</h3><div class="c">6 automations</div><p>Less admin, sharper decisions. Dashboards, pricing, CRM hygiene.</p></div>
   </div>
 </section>
 
-<!-- LEAKS -->
+<!-- 02 LEAKS -->
 <section id="leaks" class="wrap">
-  <div class="sec-head reveal">
-    <div class="kicker">We did our homework</div>
-    <h2>Four leaks — <span class="accent">straight from your own reviews.</span></h2>
-    <p class="lead">Not guesses. These come from your public Trustpilot, Birdeye, Car Dealer Reviews and Auto Trader footprint. Each one is exactly what an AI agent fixes.</p>
+  <div class="open reveal">
+    <div class="secno"><b>02</b> &nbsp;/&nbsp; WHERE IT LEAKS</div>
+    <h2 class="sectitle">Four leaks, read from your own reviews.</h2>
+    <p class="lede">Not assumptions. Each one comes from the public record — Trustpilot, Birdeye, Car Dealer Reviews, Auto Trader. Each is what an agent is built to close.</p>
   </div>
-  <div class="leak-grid">
-    <div class="leak reveal"><span class="tag">Leak 01 · Follow-up</span><h3>Only 12% of reviews get a reply</h3><p>You already pay for Birdeye — but engagement after the sale is thin. Goodwill, repeat business and local-search ranking are walking out the door.</p><div class="fix">→ <b>Reputation engine + lifecycle messaging.</b> Near-zero risk, near-instant ROI.</div></div>
-    <div class="leak reveal"><span class="tag">Leak 02 · Coverage</span><h3>Live chat only in opening hours</h3><p>Leads arrive across your website, Auto Trader & Motors — including evenings and weekends, when a 10-person team can't be everywhere. Out-of-hours enquiries go cold.</p><div class="fix">→ <b>Speed-to-lead + after-hours concierge,</b> 24/7 across every channel.</div></div>
-    <div class="leak reveal"><span class="tag">Leak 03 · Database</span><h3>~20 years of buyers, unworked</h3><p>Two decades of customers and old enquiries sitting idle — and you already deliver nationwide, so geography is no limit. This is the cheapest revenue you own.</p><div class="fix">→ <b>Database reactivation + repurchase trigger.</b> Sales from people who already trust you.</div></div>
-    <div class="leak reveal"><span class="tag">Leak 04 · After-sales</span><h3>Warranty disputes hit the brand</h3><p>A handful of warranty-claim disputes show up in reviews — the kind of inconsistency that dents an otherwise 4.5★ reputation.</p><div class="fix">→ <b>Consistent after-sales / warranty support agent.</b> Fewer disputes, protected reputation.</div></div>
+  <div class="two">
+    <div class="leak reveal"><div class="label">LEAK 01 &nbsp;/&nbsp; FOLLOW-UP</div><h3>Only twelve percent of reviews get a reply.</h3><p>Birdeye is already paid for, but the conversation stops after the sale. Goodwill, repeat business and local-search rank leave with it.</p><div class="by">Addressed by &nbsp;·&nbsp; <b>R06</b> &nbsp;·&nbsp; <b>R04</b></div></div>
+    <div class="leak reveal"><div class="label">LEAK 02 &nbsp;/&nbsp; COVERAGE</div><h3>Live chat runs only in opening hours.</h3><p>Leads arrive on the website, Auto Trader and Motors through evenings and weekends. A team of ten cannot be everywhere. Out-of-hours enquiries cool.</p><div class="by">Addressed by &nbsp;·&nbsp; <b>C01</b> &nbsp;·&nbsp; <b>C06</b></div></div>
+    <div class="leak reveal"><div class="label">LEAK 03 &nbsp;/&nbsp; DATABASE</div><h3>Twenty years of buyers, unworked.</h3><p>Two decades of customers and old enquiries sit idle. Delivery is already nationwide, so distance is not the limit. This is the cheapest revenue in the business.</p><div class="by">Addressed by &nbsp;·&nbsp; <b>A05</b> &nbsp;·&nbsp; <b>R02</b></div></div>
+    <div class="leak reveal"><div class="label">LEAK 04 &nbsp;/&nbsp; AFTER-SALES</div><h3>Warranty disputes reach the reviews.</h3><p>A handful of warranty-claim disagreements surface publicly — the inconsistency that wears down an otherwise strong reputation.</p><div class="by">Addressed by &nbsp;·&nbsp; <b>R04</b> &nbsp;·&nbsp; <b>O04</b></div></div>
   </div>
 </section>
 
-<!-- MAP -->
+<!-- 03 MAP -->
 <section id="map" class="wrap">
-  <div class="sec-head reveal">
-    <div class="kicker">The full menu · ~32 automations</div>
-    <h2>The opportunity map.</h2>
-    <p class="lead">Filter by funnel stage, or show just where we'd start. Each card: what it delivers, its money lever, and the build level (L1 script → L4 agent team).</p>
+  <div class="open reveal">
+    <div class="secno"><b>03</b> &nbsp;/&nbsp; THE MAP &nbsp;·&nbsp; 32 AUTOMATIONS</div>
+    <h2 class="sectitle">Thirty-two ways to put it back.</h2>
+    <p class="lede">Filter by stage, or show only where we would start. Each entry carries what it delivers, the value it moves, and the build level — from a simple script (L1) to an agent team (L4).</p>
   </div>
   <div class="filters reveal" id="filters">
-    <button class="chip active" data-f="all" style="--c:#fff"><span class="dot"></span>All 32</button>
-    <button class="chip" data-f="attract" style="--c:var(--attract)"><span class="dot"></span>Attract</button>
-    <button class="chip" data-f="convert" style="--c:var(--convert)"><span class="dot"></span>Convert</button>
-    <button class="chip" data-f="maximize" style="--c:var(--maximize)"><span class="dot"></span>Maximize</button>
-    <button class="chip" data-f="retain" style="--c:var(--retain)"><span class="dot"></span>Retain</button>
-    <button class="chip" data-f="operate" style="--c:var(--operate)"><span class="dot"></span>Operate</button>
-    <button class="chip hero-chip" data-f="hero">★ Where we start</button>
+    <button class="tab active" data-f="all">All 32</button>
+    <button class="tab" data-f="attract">Attract</button>
+    <button class="tab" data-f="convert">Convert</button>
+    <button class="tab" data-f="maximize">Maximize</button>
+    <button class="tab" data-f="retain">Retain</button>
+    <button class="tab" data-f="operate">Operate</button>
+    <button class="tab start" data-f="hero">★ Where we start</button>
   </div>
-  <div class="grid" id="grid"></div>
-  <div class="legend reveal">
-    <span>💰 More leads</span><span>⚡ Conversion</span><span>📈 More per deal</span><span>🔁 Retention / repeat</span><span>⚙️ Efficiency</span>
-  </div>
+  <div class="cat" id="grid"></div>
+  <div class="legend reveal">Value moved &nbsp;·&nbsp; Leads &nbsp;·&nbsp; Conversion &nbsp;·&nbsp; Per deal &nbsp;·&nbsp; Retention &nbsp;·&nbsp; Efficiency</div>
 </section>
 
-<!-- BRAND CALLOUT -->
+<!-- QUOTE -->
 <section class="wrap">
-  <div class="brandbox reveal">
-    <div class="q">"AI that protects your <span class="grad">no-pressure reputation</span> — while making sure no lead, and no past customer, ever goes cold."</div>
-    <div class="qsub">Your brand is <em>friendly, honest, no pressure.</em> Every agent we build is a helpful concierge — never a pushy bot. Human-in-the-loop by default.</div>
+  <div class="quote reveal">
+    <div class="q">We protect the no-pressure name you built — and make sure no lead, and no past customer, <span class="accent">goes cold.</span></div>
+    <div class="qs">Every agent is a helpful presence, not a hard sell. The agent proposes, your team approves. Human in the loop by default.</div>
   </div>
 </section>
 
-<!-- HEROES -->
-<section id="heroes" class="wrap">
-  <div class="sec-head reveal">
-    <div class="kicker">Two ways in</div>
-    <h2>Where we'd start.</h2>
-    <p class="lead">A low-risk opener that monetises assets you already own, plus a higher-visibility growth play. Both ship in weeks, not months.</p>
+<!-- 04 START -->
+<section id="start" class="wrap">
+  <div class="open reveal">
+    <div class="secno"><b>04</b> &nbsp;/&nbsp; WHERE WE START</div>
+    <h2 class="sectitle">Two ways in.</h2>
+    <p class="lede">A low-risk opener that monetises what you already own, and a higher-visibility growth play. Both ship in weeks.</p>
   </div>
-  <div class="heroes">
-    <div class="hbox a reveal">
-      <div class="htag">Hero A · recommended opener</div>
-      <h3>Wake up the database & fix the reputation</h3>
-      <p>Mine ~20 years of buyers, trigger upgrade offers at the right moment, and finally make Birdeye work for you. Revenue from people who already trust you — and a reputation that compounds.</p>
-      <div class="codes"><span>A05 Reactivation</span><span>R02 Repurchase trigger</span><span>R06 Reputation engine</span></div>
-      <div class="why">Lowest risk · fastest ROI · directly fixes documented Leaks 01 & 03.</div>
+  <div class="two eng">
+    <div class="engc reveal">
+      <div class="label">ENGAGEMENT <b>01</b> &nbsp;/&nbsp; DATABASE & REPUTATION</div>
+      <h3>Wake up the database. Fix the follow-up.</h3>
+      <p>Mine twenty years of buyers. Trigger an upgrade offer at the right moment. Make Birdeye work. Revenue from people who already trust you, and a reputation that compounds.</p>
+      <div class="codes">A05 &nbsp;·&nbsp; R02 &nbsp;·&nbsp; R06</div>
+      <div class="why">Lowest risk. Fastest return. Closes leaks 01 and 03.</div>
     </div>
-    <div class="hbox b reveal">
-      <div class="htag">Hero B · growth & demo</div>
-      <h3>Never lose a lead</h3>
-      <p>Instant, on-brand replies 24/7 across website, Auto Trader, Motors, WhatsApp & phone — answering questions, qualifying, and booking the test drive while you sleep.</p>
-      <div class="codes"><span>C01 Speed-to-lead</span><span>C06 After-hours concierge</span><span>C02 Voice agent</span></div>
-      <div class="why">Highest visibility · most impressive demo · fixes Leak 02.</div>
+    <div class="engc reveal">
+      <div class="label">ENGAGEMENT <b>02</b> &nbsp;/&nbsp; NEVER LOSE A LEAD</div>
+      <h3>Answer every lead, day and night.</h3>
+      <p>Instant, on-brand replies across the website, Auto Trader, Motors, WhatsApp and phone. Questions answered, leads qualified, test drives booked while the showroom sleeps.</p>
+      <div class="codes">C01 &nbsp;·&nbsp; C06 &nbsp;·&nbsp; C02</div>
+      <div class="why">Highest visibility. Closes leak 02.</div>
     </div>
   </div>
 </section>
 
-<!-- DELIVERY -->
+<!-- 05 HOW WE WORK -->
 <section class="wrap">
-  <div class="sec-head reveal">
-    <div class="kicker">How openrokk builds</div>
-    <h2>Reliable, owned by you, shipped in steps.</h2>
+  <div class="open reveal">
+    <div class="secno"><b>05</b> &nbsp;/&nbsp; HOW WE WORK</div>
+    <h2 class="sectitle">Reliable, owned by you, shipped in steps.</h2>
   </div>
-  <div class="deliv">
-    <div class="dcard reveal"><div class="di">🛡️</div><h4>Reliability over flash</h4><p>A predictable agent beats a clever-but-unpredictable one. Every action is logged.</p></div>
-    <div class="dcard reveal"><div class="di">🤝</div><h4>Human-in-the-loop</h4><p>The agent proposes, your team approves. Autonomy is added deliberately, over time.</p></div>
-    <div class="dcard reveal"><div class="di">🔐</div><h4>Your data stays yours</h4><p>No shadow data stores — everything lives in your systems. FCA & GDPR aware.</p></div>
-    <div class="dcard reveal"><div class="di">🚀</div><h4>Small steps, fast wins</h4><p>Each milestone is a working piece. Quick wins first, advanced later.</p></div>
+  <div class="prem reveal">
+    <div class="p"><div class="label">PREMISE <b>01</b></div><h3>Reliability over elegance.</h3><p>A predictable agent beats a clever one. Every action is logged.</p></div>
+    <div class="p"><div class="label">PREMISE <b>02</b></div><h3>Human in the loop.</h3><p>The agent proposes, your team approves. Autonomy is added on purpose, over time.</p></div>
+    <div class="p"><div class="label">PREMISE <b>03</b></div><h3>Your data stays yours.</h3><p>No shadow stores. Everything lives in your systems. FCA and GDPR aware.</p></div>
+    <div class="p"><div class="label">PREMISE <b>04</b></div><h3>Small steps, frequent delivery.</h3><p>Each milestone is a working piece. Quick wins first.</p></div>
   </div>
 </section>
 
 <footer class="wrap">
-  <p class="fnote">Built by openrokk as the UK entry showcase. Profile compiled from public sources (Auto Trader, Motors, Trustpilot, Birdeye, Car Dealer Reviews, Companies House) — figures to be confirmed with the client. Brainstorm v1 / transformation map, not a final proposal.</p>
-  <div class="brand" style="justify-content:center"><span class="logo-dot">O</span> openrokk</div>
+  <p class="fnote">Prepared by Openrokk as the United Kingdom entry showcase. Profile compiled from public sources — Auto Trader, Motors, Trustpilot, Birdeye, Car Dealer Reviews, Companies House. Figures to be confirmed with the client. A working map, not a final proposal.</p>
+  <div class="frow">
+    <span class="wm">Openrok<b>k</b></span>
+    <span class="meta">PARTNER FOR AI TRANSFORMATIONS &nbsp;·&nbsp; OPENROKK.COM &nbsp;·&nbsp; 2026</span>
+  </div>
 </footer>
 
 <script>
 const DATA=[
-  // ATTRACT
-  {c:'A01',s:'attract',l:'L2',t:'Stock → multichannel listings',d:'Every new arrival auto-published to Auto Trader / Motors / website with written copy — no manual upload.',i:['💰']},
-  {c:'A02',s:'attract',l:'L2',t:'AI descriptions & photo polish',d:'Persuasive copy for every car, cleaned-up consistent photos, flags missing info.',i:['💰']},
-  {c:'A03',s:'attract',l:'L2',t:'Social content engine',d:'Daily Facebook / Instagram / TikTok posts and short-form video from new stock.',i:['💰']},
-  {c:'A04',s:'attract',l:'L2',t:'Aged-stock promo generator',d:'Flags cars sitting >X days, builds price-drop promos and targeted campaigns to free up cash.',i:['💰','⚙️']},
-  {c:'A05',s:'attract',l:'L3',t:'Database reactivation',d:'Mines past enquiries & buyers, matches to current stock, reaches out — the cheapest leads you will ever get.',i:['💰','🔁'],h:'Hero A'},
-  {c:'A06',s:'attract',l:'L2',t:'Local SEO / Google Business',d:'Keeps the profile fresh with posts & Q&A to climb local search.',i:['💰']},
-  {c:'A07',s:'attract',l:'L2',t:'Paid-ad creative assistant',d:'Generates ad variants and shifts budget toward aged stock.',i:['💰']},
-  {c:'A08',s:'attract',l:'L2',t:'Referral program automation',d:'Prompts happy buyers to refer, then tracks and rewards them.',i:['💰','🔁']},
-  // CONVERT
-  {c:'C01',s:'convert',l:'L3',t:'Speed-to-lead responder',d:'Instant 24/7 reply across website, Auto Trader, Motors, WhatsApp & SMS — answers, qualifies, books the test drive.',i:['⚡','💰'],h:'Hero B'},
-  {c:'C02',s:'convert',l:'L3',t:'Inbound voice agent',d:'Answers calls 24/7, handles FAQs, books appointments, routes complex calls. No missed call = no lost deal.',i:['⚡']},
-  {c:'C03',s:'convert',l:'L2/3',t:'Lead qualification & scoring',d:'Budget / timing / part-ex / finance need → the hottest leads reach sales first.',i:['⚡']},
-  {c:'C04',s:'convert',l:'L2',t:'Test-drive booking + calendar',d:'Self-serve booking wired straight into the sales team’s calendars.',i:['⚡','⚙️']},
-  {c:'C05',s:'convert',l:'L2',t:'No-show reduction',d:'Smart SMS/WhatsApp reminders plus automatic re-booking.',i:['⚡']},
-  {c:'C06',s:'convert',l:'L3',t:'After-hours concierge',d:'Captures and nurtures evening & weekend leads until a human picks up.',i:['⚡','💰'],h:'Hero B'},
-  {c:'C07',s:'convert',l:'L3',t:'Vehicle Q&A from data',d:'Answers detailed questions — MOT history, owners, mileage — pulled straight from the data.',i:['⚡']},
-  // MAXIMIZE
-  {c:'M01',s:'maximize',l:'L2',t:'Instant part-ex valuation',d:'“Value your car in 60 seconds” tool + auto follow-up — a lead magnet and a stock pipeline.',i:['📈','💰']},
-  {c:'M02',s:'maximize',l:'L2/3',t:'Finance pre-qualification',d:'Collects info and preps the soft-search to lift finance penetration. FCA / Consumer Duty → human approves.',i:['📈']},
-  {c:'M03',s:'maximize',l:'L2',t:'F&I add-on prompter',d:'Prepares the right GAP / warranty / protection offer per deal for the salesperson to approve.',i:['📈']},
-  {c:'M04',s:'maximize',l:'L3',t:'Deal-builder assistant',d:'Assembles the full quote — car + finance + part-ex + add-ons — ready for sign-off.',i:['📈','⚙️']},
-  {c:'M05',s:'maximize',l:'L2',t:'Document & compliance pack',d:'Drafts order forms, finance docs and required disclosures.',i:['📈','⚙️']},
-  // RETAIN
-  {c:'R01',s:'retain',l:'L2',t:'MOT reminder engine',d:'Pulls MOT due dates from the DVLA API, reminds past buyers, keeps you top-of-mind — monetised via a garage-partner referral.',i:['🔁','💰']},
-  {c:'R02',s:'retain',l:'L3',t:'Repurchase / upgrade trigger',d:'Age / mileage / finance-end signals → a tailored “time to upgrade” offer + valuation of their current car.',i:['🔁','📈'],h:'Hero A'},
-  {c:'R03',s:'retain',l:'L1/2',t:'Service-plan / garage referral',d:'Even without your own workshop, earn referral commission with a local garage partner.',i:['🔁','📈']},
-  {c:'R04',s:'retain',l:'L2',t:'Customer lifecycle messaging',d:'Post-sale check-in, warranty reminders, seasonal outreach like a winter check.',i:['🔁']},
-  {c:'R05',s:'retain',l:'L2',t:'Win-back of lost deals',d:'Leads that didn’t buy drop into a gentle nurture sequence.',i:['🔁','⚡']},
-  {c:'R06',s:'retain',l:'L2',t:'Reputation engine',d:'Auto-requests Google / Trustpilot reviews after a sale and drafts replies. You have Birdeye — let’s actually use it.',i:['🔁','💰'],h:'Hero A'},
-  // OPERATE
-  {c:'O01',s:'operate',l:'L2/3',t:'Management dashboard / AI analyst',d:'Daily pull from website, marketplaces, GA & CRM → leads, conversion, days-in-stock, margin per unit. Report ready before the meeting.',i:['⚙️']},
-  {c:'O02',s:'operate',l:'L3',t:'Stock pricing intelligence',d:'Price position vs market, with clear adjustment suggestions.',i:['📈','⚙️']},
-  {c:'O03',s:'operate',l:'L2',t:'Lead-source ROI attribution',d:'Which channel actually produces sales → where to spend next.',i:['⚙️','💰']},
-  {c:'O04',s:'operate',l:'L3',t:'Staff knowledge base',d:'Instant answers from process docs and finance-product rules.',i:['⚙️']},
-  {c:'O05',s:'operate',l:'L2',t:'Enquiry → CRM hygiene',d:'Every enquiry logged, de-duped and tagged — no lead ever lost.',i:['⚙️','⚡']},
-  {c:'O06',s:'operate',l:'L2',t:'Document photo processing',d:'V5C / ID / proof of address matched and filed — KYC/AML support.',i:['⚙️']},
+  {c:'A01',s:'attract',l:'L2',t:'Stock to multichannel listings',d:'Each new arrival is published to Auto Trader, Motors and the website with written copy. No manual upload.',i:['Leads']},
+  {c:'A02',s:'attract',l:'L2',t:'Descriptions and photo polish',d:'Clear copy for every car, consistent photos, a flag when details are missing.',i:['Leads']},
+  {c:'A03',s:'attract',l:'L2',t:'Social content engine',d:'Daily posts and short video for Facebook, Instagram and TikTok, drawn from new stock.',i:['Leads']},
+  {c:'A04',s:'attract',l:'L2',t:'Aged-stock promotions',d:'Cars past a set age are flagged, with price-drop offers and a targeted campaign to free up cash.',i:['Leads','Efficiency']},
+  {c:'A05',s:'attract',l:'L3',t:'Database reactivation',d:'Past enquiries and buyers are matched to current stock and contacted. The cheapest leads in the business.',i:['Leads','Retention'],h:1},
+  {c:'A06',s:'attract',l:'L2',t:'Local search presence',d:'The Google Business profile stays current with posts and answers, to rank in local search.',i:['Leads']},
+  {c:'A07',s:'attract',l:'L2',t:'Paid-ad assistance',d:'Ad variants are generated and budget shifts toward aged stock.',i:['Leads']},
+  {c:'A08',s:'attract',l:'L2',t:'Referral programme',d:'Satisfied buyers are invited to refer, then tracked and rewarded.',i:['Leads','Retention']},
+
+  {c:'C01',s:'convert',l:'L3',t:'Speed-to-lead responder',d:'Every enquiry gets an instant reply, day and night, across the website, Auto Trader, Motors, WhatsApp and SMS. Questions answered, lead qualified, test drive booked.',i:['Conversion','Leads'],h:1},
+  {c:'C02',s:'convert',l:'L3',t:'Inbound voice agent',d:'Calls are answered around the clock. Common questions handled, appointments booked, complex calls passed on.',i:['Conversion']},
+  {c:'C03',s:'convert',l:'L2/3',t:'Lead qualification',d:'Budget, timing, part-exchange and finance need set the order. The warmest leads reach sales first.',i:['Conversion']},
+  {c:'C04',s:'convert',l:'L2',t:'Test-drive booking',d:'Self-serve booking, wired to the sales team’s calendars.',i:['Conversion','Efficiency']},
+  {c:'C05',s:'convert',l:'L2',t:'No-show reduction',d:'Timed reminders by SMS and WhatsApp, with automatic re-booking.',i:['Conversion']},
+  {c:'C06',s:'convert',l:'L3',t:'After-hours concierge',d:'Evening and weekend leads are held and warmed until a person takes over.',i:['Conversion','Leads'],h:1},
+  {c:'C07',s:'convert',l:'L3',t:'Vehicle questions from data',d:'Detailed questions on MOT history, owners and mileage are answered from the record.',i:['Conversion']},
+
+  {c:'M01',s:'maximize',l:'L2',t:'Instant part-exchange value',d:'A value-your-car tool with automatic follow-up. A lead source and a supply of stock.',i:['Per deal','Leads']},
+  {c:'M02',s:'maximize',l:'L2/3',t:'Finance pre-qualification',d:'Details gathered and the soft search prepared, to lift finance take-up. Under FCA and Consumer Duty, a person approves.',i:['Per deal']},
+  {c:'M03',s:'maximize',l:'L2',t:'Add-on prompts',d:'The right GAP, warranty or protection offer is prepared per deal for the salesperson to approve.',i:['Per deal']},
+  {c:'M04',s:'maximize',l:'L3',t:'Deal builder',d:'Car, finance, part-exchange and add-ons assembled into one quote, ready for sign-off.',i:['Per deal','Efficiency']},
+  {c:'M05',s:'maximize',l:'L2',t:'Document and compliance pack',d:'Order forms, finance documents and required disclosures, drafted.',i:['Per deal','Efficiency']},
+
+  {c:'R01',s:'retain',l:'L2',t:'MOT reminders',d:'MOT due dates are read from the DVLA record and past buyers are reminded. Monetised through a garage-partner referral.',i:['Retention','Leads']},
+  {c:'R02',s:'retain',l:'L3',t:'Repurchase trigger',d:'Age, mileage and finance end-dates prompt a timed upgrade offer, with a value for the current car.',i:['Retention','Per deal'],h:1},
+  {c:'R03',s:'retain',l:'L1/2',t:'Service-plan referral',d:'Without a workshop of your own, referral commission through a local garage partner.',i:['Retention','Per deal']},
+  {c:'R04',s:'retain',l:'L2',t:'Lifecycle messaging',d:'A post-sale check-in, warranty reminders and seasonal contact such as a winter check.',i:['Retention']},
+  {c:'R05',s:'retain',l:'L2',t:'Win-back',d:'Leads that did not buy enter a measured follow-up.',i:['Retention','Conversion']},
+  {c:'R06',s:'retain',l:'L2',t:'Reputation engine',d:'Reviews are requested after each sale and replies are drafted. Birdeye is already paid for. We make it work.',i:['Retention','Leads'],h:1},
+
+  {c:'O01',s:'operate',l:'L2/3',t:'Management dashboard',d:'A daily read of the website, marketplaces, analytics and CRM. Leads, conversion, days in stock, margin per car. The weekly report, ready before the meeting.',i:['Efficiency']},
+  {c:'O02',s:'operate',l:'L3',t:'Pricing intelligence',d:'Price position against the market, with clear adjustments to consider.',i:['Per deal','Efficiency']},
+  {c:'O03',s:'operate',l:'L2',t:'Lead-source attribution',d:'Which channel actually produces sales, and where to spend next.',i:['Efficiency','Leads']},
+  {c:'O04',s:'operate',l:'L3',t:'Staff knowledge base',d:'Instant answers from process notes and finance-product rules.',i:['Efficiency']},
+  {c:'O05',s:'operate',l:'L2',t:'Enquiry and CRM hygiene',d:'Every enquiry logged, de-duplicated and tagged. No lead lost.',i:['Efficiency','Conversion']},
+  {c:'O06',s:'operate',l:'L2',t:'Document capture',d:'V5C, identity and proof of address matched and filed. Support for KYC and AML.',i:['Efficiency']},
 ];
 const grid=document.getElementById('grid');
-const cvar={attract:'var(--attract)',convert:'var(--convert)',maximize:'var(--maximize)',retain:'var(--retain)',operate:'var(--operate)'};
-function render(){
-  grid.innerHTML=DATA.map(x=>`
-    <div class="card${x.h?' hero':''}" data-s="${x.s}" data-hero="${x.h||''}" style="--c:${cvar[x.s]}">
-      <div class="card-top"><span class="code">${x.c}</span><span class="lvl">${x.l}</span></div>
-      <h4>${x.t}</h4>
-      <p>${x.d}</p>
-      <div class="impacts">${x.i.map(e=>`<span class="imp">${e}</span>`).join('')}</div>
-    </div>`).join('');
-}
-render();
-const chips=document.querySelectorAll('#filters .chip');
-chips.forEach(ch=>ch.addEventListener('click',()=>{
-  chips.forEach(c=>c.classList.remove('active'));ch.classList.add('active');
-  const f=ch.dataset.f;
-  document.querySelectorAll('#grid .card').forEach(card=>{
-    let show = f==='all' ? true : f==='hero' ? card.classList.contains('hero') : card.dataset.s===f;
-    card.classList.toggle('dim',!show);
+grid.innerHTML=DATA.map(x=>`
+  <div class="item${x.h?' hero':''}" data-s="${x.s}">
+    <div class="it"><span class="code">${x.c}</span><span class="lvl">${x.l}</span></div>
+    <h3>${x.t}</h3>
+    <p>${x.d}</p>
+    <div class="imp">${x.i.join(' &nbsp;·&nbsp; ')}</div>
+    ${x.h?'<div class="start">Where we start</div>':''}
+  </div>`).join('');
+const tabs=document.querySelectorAll('#filters .tab');
+tabs.forEach(tb=>tb.addEventListener('click',()=>{
+  tabs.forEach(t=>t.classList.remove('active'));tb.classList.add('active');
+  const f=tb.dataset.f;
+  document.querySelectorAll('#grid .item').forEach(it=>{
+    const show = f==='all' ? true : f==='hero' ? it.classList.contains('hero') : it.dataset.s===f;
+    it.classList.toggle('dim',!show);
   });
 }));
-// reveal on scroll
-const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));}
 </script>
 </body>
 </html>
