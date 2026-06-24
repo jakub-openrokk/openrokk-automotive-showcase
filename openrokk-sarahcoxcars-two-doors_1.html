@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Openrokk · Sarah Cox Cars — proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0A0B; --elev:#111113; --elev2:#15151a; --fg:#FAFAF7; --muted:#A8A89F; --dim:#6B6B64;
+    --line:#1F1F22; --line2:#2C2C32; --accent:#C6F24E;
+    --sans:'Geist',system-ui,sans-serif; --mono:'Geist Mono',ui-monospace,monospace;
+    --r:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-weight:400;
+    font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;letter-spacing:0}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 32px}
+  @media(max-width:640px){.wrap{padding:0 20px}}
+  .mono{font-family:var(--mono)}
+  .accent{color:var(--accent)} .muted{color:var(--muted)} .dim{color:var(--dim)}
+  a{color:inherit}
+
+  /* WORDMARK — Openrok + accent k */
+  .wm{font-family:var(--sans);font-weight:500;letter-spacing:-.045em}
+  .wm b{color:var(--accent);font-weight:500}
+
+  .label{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--dim)}
+  .label b{color:var(--accent);font-weight:400}
+
+  .card{background:var(--elev);border:1px solid var(--line);border-radius:var(--r)}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(10,10,11,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .navin{max-width:1040px;margin:0 auto;padding:15px 32px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+  .navin .wm{font-size:17px}
+  .navlinks{display:flex;gap:24px}
+  .navlinks a{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);text-decoration:none;transition:color .2s}
+  .navlinks a:hover{color:var(--fg)}
+  @media(max-width:640px){.navin{padding:15px 20px}.navlinks{display:none}}
+
+  /* HERO */
+  header{padding:84px 0 60px}
+  .eyebrow{margin-bottom:30px}
+  h1.display{font-weight:500;letter-spacing:-.038em;line-height:1.05;font-size:clamp(34px,6.4vw,62px)}
+  h1.display .accent{color:var(--accent)}
+  header .lede{color:var(--muted);font-size:clamp(15px,1.8vw,18px);max-width:58ch;margin-top:26px;line-height:1.6}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:50px}
+  .stat{padding:24px 22px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0}
+  .stat .n{font-weight:500;font-size:clamp(20px,2.4vw,26px);letter-spacing:-.02em}
+  .stat .l{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-top:11px;line-height:1.45}
+  @media(max-width:640px){
+    .stats{grid-template-columns:1fr 1fr}
+    .stat{border-left:1px solid var(--line);border-top:1px solid var(--line)}
+    .stat:nth-child(1),.stat:nth-child(2){border-top:0}
+    .stat:nth-child(odd){border-left:0}
+  }
+
+  /* SECTION */
+  section{padding:66px 0}
+  .open{margin-bottom:34px}
+  .secno{font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
+  .secno b{color:var(--accent);font-weight:400}
+  .sectitle{font-weight:500;letter-spacing:-.028em;line-height:1.08;font-size:clamp(26px,3.4vw,38px)}
+  .open .lede{color:var(--muted);max-width:66ch;margin-top:16px;font-size:16px;line-height:1.6}
+
+  /* DOORS */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:760px){.two{grid-template-columns:1fr}}
+  @media(max-width:860px){.three{grid-template-columns:1fr}}
+  .door{padding:30px;border-left:2px solid var(--accent)}
+  .door .dno{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+  .door h3{font-weight:500;font-size:22px;letter-spacing:-.02em;margin:14px 0 14px;line-height:1.18}
+  .door p{color:var(--muted);font-size:14.5px;line-height:1.62}
+  .door p + p{margin-top:13px}
+  .door .built{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+
+  /* PREMISES */
+  .prem{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:760px){.prem{grid-template-columns:1fr 1fr}}
+  @media(max-width:460px){.prem{grid-template-columns:1fr}}
+  .p{padding:24px}
+  .p .pno{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+  .p .pno b{color:var(--accent);font-weight:400}
+  .p h3{font-weight:500;font-size:16px;letter-spacing:-.01em;margin:13px 0 9px;line-height:1.25}
+  .p p{color:var(--muted);font-size:13px;line-height:1.58}
+
+  /* FINANCE BAND */
+  .quote{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:62px 0}
+  .quote .q{font-weight:500;font-size:clamp(26px,4vw,44px);letter-spacing:-.032em;line-height:1.12}
+  .quote .q .accent{color:var(--accent)}
+  .quote .qs{color:var(--muted);margin-top:22px;max-width:64ch;font-size:15px;line-height:1.62}
+
+  /* START */
+  .start-row{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-top:34px;
+    padding-top:24px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .start-row a{color:var(--fg);text-decoration:none}
+  @media(max-width:560px){.start-row{flex-direction:column;gap:12px}}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--line);margin-top:8px;padding:56px 0 84px}
+  footer .fnote{color:var(--muted);max-width:72ch;font-size:13.5px;line-height:1.62}
+  footer .frow{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin-top:34px}
+  footer .wm{font-size:18px}
+  footer .meta{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+  @media(max-width:560px){footer .frow{flex-direction:column;gap:14px}}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="navin">
+    <span class="wm">Openrok<b>k</b></span>
+    <div class="navlinks">
+      <a href="#doors">The proposal</a>
+      <a href="#how">How we work</a>
+      <a href="#start">The audit</a>
+    </div>
+  </div>
+</nav>
+
+<header class="wrap">
+  <div class="label eyebrow">Proposal&nbsp;·&nbsp;Sarah Cox Cars&nbsp;·&nbsp;Openrokk</div>
+  <h1 class="display">The growth is<br/>already inside<br/><span class="accent">the business.</span></h1>
+  <p class="lede">The growth is already here, in the people who have already bought from you. We propose to put it to work in two phases — first the relationship you already have, then the demand you do not yet.</p>
+</header>
+
+<section id="doors" class="wrap">
+  <div class="open reveal">
+    <div class="secno"><b>01</b>&nbsp;/&nbsp;THE PROPOSAL</div>
+    <h2 class="sectitle">The relationship first, then new demand.</h2>
+    <p class="lede">The dealership is known for looking after people. Yet once a car is sold, the relationship tends to go quiet — and a car is not forever. So we start where the return is fastest: the customers you already have. Then we build the way new buyers arrive.</p>
+  </div>
+
+  <div class="two">
+    <div class="card door reveal">
+      <div class="dno">Phase 01 · The relationship engine</div>
+      <h3>Bring your customers back.</h3>
+      <p>Years of buyers, reconnected and kept in contact — matched to the cars on your forecourt today, and reached when there is a real reason: finance ending, a car due a change, the right arrival in stock. Because visiting you takes a deliberate step, every one of them was hard-won.</p>
+      <p>The list can be built from whatever exists today — a system export, spreadsheets, even photographed paperwork — into one clean, contactable database. The reviews and referrals you are known for keep building, and these become the cheapest sales in the business: people who already trust you.</p>
+      <div class="built">Built on · your customer records · DVLA · Birdeye</div>
+    </div>
+
+    <div class="card door reveal">
+      <div class="dno">Phase 02 · New demand</div>
+      <h3>Then bring in the right buyers.</h3>
+      <p>Once the base is working, we build the way new buyers arrive. A landing page that suggests a car from your current stock after a few short questions. Every enquiry answered instantly, day and night, and booked in.</p>
+      <p>The same scoring we use to find a small number of qualified buyers for custom catamarans priced €2–4M, pointed at your market — so the people who reach you are worth your team's time. Plus events for past customers, run by the engine, not by you.</p>
+      <div class="built">Built on · your stock · public buying signals · our lead-scoring method</div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="wrap">
+  <div class="open reveal">
+    <div class="secno"><b>02</b>&nbsp;/&nbsp;HOW WE WORK</div>
+    <h2 class="sectitle">Reliable, owned by you, shipped in steps.</h2>
+  </div>
+  <div class="prem">
+    <div class="card p reveal">
+      <div class="pno"><b>Premise</b>&nbsp;01</div>
+      <h3>Reliability over elegance.</h3>
+      <p>Something that behaves the same way every time beats something clever. Every action is logged.</p>
+    </div>
+    <div class="card p reveal">
+      <div class="pno"><b>Premise</b>&nbsp;02</div>
+      <h3>You approve, then it acts.</h3>
+      <p>It proposes; your team approves. Independence is added on purpose, over time — never by default.</p>
+    </div>
+    <div class="card p reveal">
+      <div class="pno"><b>Premise</b>&nbsp;03</div>
+      <h3>Your data stays yours.</h3>
+      <p>Nothing is copied to a shadow system. It lives in the tools you already run. FCA and GDPR aware.</p>
+    </div>
+    <div class="card p reveal">
+      <div class="pno"><b>Premise</b>&nbsp;04</div>
+      <h3>Small steps, working pieces.</h3>
+      <p>Each milestone already works inside the business. Quick wins first. The first builds ship in weeks.</p>
+    </div>
+  </div>
+</section>
+
+<div class="quote">
+  <div class="wrap reveal">
+    <div class="q">And there is <span class="accent">more.</span></div>
+    <p class="qs">Finance and protection, prepared on more deals. Aged stock cleared before it costs you. Prices checked against the market. Service and MOT reminders. We do not guess which of these matter — they are chosen against how your company actually runs.</p>
+  </div>
+</div>
+
+<section id="start" class="wrap">
+  <div class="open reveal">
+    <div class="secno"><b>03</b>&nbsp;/&nbsp;THE AUDIT</div>
+    <h2 class="sectitle">It starts with a short audit.</h2>
+    <p class="lede">These are general directions, not a fixed plan. They come from what we could see publicly, from how dealerships like yours tend to operate, and from our own lead-generation work — including finding a small number of qualified buyers for custom catamarans priced €2–4M. What fits Sarah Cox Cars exactly is defined in a short, paid audit, fully refundable against the work that follows. We do not commit to specifics before we have looked inside. A thirty-minute call is enough to decide whether the audit is worth booking.</p>
+  </div>
+  <div class="start-row reveal">
+    <span>Openrok<b class="accent">k</b>, s.r.o.</span>
+    <span><a href="mailto:hello@openrokk.com">hello@openrokk.com</a>&nbsp;·&nbsp;<a href="https://openrokk.com">openrokk.com</a></span>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p class="fnote reveal">Prepared by Openrokk for Sarah Cox Cars. A proposal for where to start. Profile compiled from public sources — Auto Trader, Motors, Trustpilot, Birdeye, Car Dealer Reviews, Companies House. Figures to be confirmed with the client.</p>
+  <div class="frow reveal">
+    <span class="wm">Openrok<b>k</b></span>
+    <span class="meta">Partner for AI transformations&nbsp;·&nbsp;Openrokk.com&nbsp;·&nbsp;2026</span>
+  </div>
+</footer>
+
+<script>
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  }else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));}
+</script>
+</body>
+</html>
